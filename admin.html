@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم Bakery House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:#f3eee2}.admin-layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.admin-sidebar{position:sticky;top:0;height:100vh;padding:24px 18px;background:#321f14;color:#fff}.admin-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;margin-bottom:35px}.admin-brand span:first-child{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c39a4a;border-radius:50%}.admin-menu{display:grid;gap:8px}.admin-menu a{padding:12px 14px;border-radius:7px;color:#e9dccb;text-decoration:none}.admin-menu a.active,.admin-menu a:hover{background:#503421;color:#fff}.admin-main{padding:28px}.admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.admin-top h1{margin:0;color:#503421}.back-link{color:#503421;text-decoration:none;font-weight:700}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}.stat-card,.panel{background:#fff;border:1px solid #eadcc1;border-radius:10px}.stat-card{padding:18px}.stat-card span{color:#807768}.stat-card strong{display:block;margin-top:8px;font-size:28px;color:#503421}.panel{overflow:hidden}.panel-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #eadcc1}.panel-header h2{margin:0;color:#503421;font-size:20px}.admin-table-wrap{overflow-x:auto}.admin-table{width:100%;border-collapse:collapse;min-width:720px}.admin-table th,.admin-table td{padding:13px 15px;text-align:right;border-bottom:1px solid #efe8d8}.admin-table th{color:#807768;font-size:14px}.status-select{border:1px solid #dad0bc;border-radius:20px;padding:7px 10px;background:#faf7ef}.product-form{display:grid;grid-template-columns:1.2fr .7fr .7fr 1.8fr auto;gap:10px;padding:16px}.product-form input{min-width:0;border:1px solid #dad0bc;border-radius:6px;padding:10px}.save-product{border:0;border-radius:6px;background:#503421;color:#fff;padding:10px 16px;cursor:pointer}.reset-data{border:1px solid #c39a4a;border-radius:6px;background:transparent;color:#503421;padding:8px 12px;cursor:pointer}@media(max-width:900px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:relative;height:auto}.admin-menu{grid-template-columns:repeat(3,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.product-form{grid-template-columns:1fr 1fr}.save-product{grid-column:1/-1}}@media(max-width:520px){.admin-main{padding:18px 12px}.admin-top{align-items:flex-start}.stats-grid{grid-template-columns:1fr 1fr}.stat-card strong{font-size:22px}.product-form{grid-template-columns:1fr}.save-product{grid-column:auto}.admin-menu{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html"><span>BH</span><span>Bakery House</span></a>
+      <nav class="admin-menu">
+        <a class="active" href="#dashboard">لوحة التحكم</a>
+        <a href="#orders">الطلبات</a>
+        <a href="#products">المنتجات</a>
+      </nav>
+    </aside>
+    <main class="admin-main" id="dashboard">
+      <div class="admin-top">
+        <div><p class="eyebrow">Giza, Cairo</p><h1>لوحة تحكم المخبز</h1></div>
+        <a class="back-link" href="index.html">← عرض المتجر</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>إجمالي الطلبات</span><strong id="orderCount">0</strong></div>
+        <div class="stat-card"><span>قيد التنفيذ</span><strong id="pendingCount">0</strong></div>
+        <div class="stat-card"><span>مكتملة</span><strong id="completedCount">0</strong></div>
+        <div class="stat-card"><span>إجمالي المبيعات</span><strong id="salesTotal">0 ج.م</strong></div>
+      </div>
+
+      <section class="panel" id="orders">
+        <div class="panel-header"><h2>الطلبات</h2><button class="reset-data" type="button" id="clearOrders">مسح الطلبات</button></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>الرقم</th><th>العميل</th><th>الهاتف</th><th>المنطقة</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="products" style="margin-top:24px">
+        <div class="panel-header"><h2>المنتجات</h2></div>
+        <form class="product-form" id="productForm">
+          <input name="name" required placeholder="اسم المنتج">
+          <input name="price" required type="number" min="1" placeholder="السعر">
+          <input name="category" required placeholder="القسم (bread)">
+          <input name="image" placeholder="رابط الصورة">
+          <button class="save-product" type="submit">حفظ</button>
+        </form>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>إجراء</th></tr></thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
