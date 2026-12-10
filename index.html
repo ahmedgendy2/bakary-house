@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c6a15b">
+  <title>Bakery House | بيت الخبز والمخبوزات</title>
+  <meta name="description" content="مخبوزات طازجة ومحضرة بحب — Bakery House في الجيزة، القاهرة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark">BH</span>
+        <span>Bakery House</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">المنتجات</a>
+        <a href="#about">عنّا</a>
+        <a href="#contact">اطلب الآن</a>
+      </div>
+      <button class="cart-button" type="button" aria-label="فتح السلة">
+        سلة المشتريات <span class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">طازجًا كل صباح في الجيزة</p>
+        <h1>مخبوزات شُهية<br>من قلب البيت</h1>
+        <p>نخبز لكِ الأطيب بعجائن طازجة ومكونات مختارة بحب.</p>
+        <a class="primary-button" href="#menu">تسوّق الآن</a>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefit-grid">
+        <div><strong>طازج يوميًا</strong><span>نخبز طلباتك على مهل</span></div>
+        <div><strong>توصيل للمنزل</strong><span>داخل الجيزة والقاهرة</span></div>
+        <div><strong>مكونات مختارة</strong><span>جودة ونكهة في كل قطعة</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">اختياراتنا اليومية</p>
+          <h2>قائمة المخبوزات</h2>
+        </div>
+        <div class="filters" aria-label="تصنيف المنتجات">
+          <button class="filter active" data-category="all">الكل</button>
+          <button class="filter" data-category="bread">خبز</button>
+          <button class="filter" data-category="pastry">معجنات</button>
+          <button class="filter" data-category="sweets">حلويات</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85" alt="خبز طازج من فرن Bakery House">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">قصتنا</p>
+          <h2>نخبز الوصفات التي تجمعنا</h2>
+          <p>في Bakery House نؤمن أن أفضل المخبوزات تبدأ بمكونات بسيطة ومعاملة ذكية للعجين. نقدّم طازجًا كل يوم ونغلفه بعناية لتصل إليكِ بنفس رائحته الجميلة.</p>
+          <a class="outline-button" href="#contact">تواصل معنا</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-heading light">
+          <p class="eyebrow">اطلب بهدوء</p>
+          <h2>إتمام طلبك</h2>
+        </div>
+        <form class="order-form" id="orderForm">
+          <div class="form-grid">
+            <label>الاسم الكامل<input type="text" name="name" required placeholder="اكتب اسمك"></label>
+            <label>رقم الهاتف<input type="tel" name="phone" required placeholder="01xxxxxxxxx" pattern="[0-9+ ]{10,15}"></label>
+            <label>المنطقة<input type="text" name="area" required placeholder="مثال: الدقي، المهندسين"></label>
+            <label>العنوان بالتفصيل<input type="text" name="address" required placeholder="اسم الشارع ورقم العقار"></label>
+          </div>
+          <label>ملاحظات إضافية<textarea name="notes" rows="3" placeholder="أي طلبات أو ملاحظات للتوصيل"></textarea></label>
+          <button class="whatsapp-button" type="submit">إرسال الطلب عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand" href="#home"><span class="brand-mark">BH</span><span>Bakery House</span></a></div>
+      <p>Giza, Cairo · مخبوزات طازجة كل يوم</p>
+      <p dir="ltr">01021112029</p>
+    </div>
+  </footer>
+
+  <aside class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>سلة المشتريات</h2>
+      <button class="close-cart" type="button" aria-label="إغلاق السلة">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+      <button class="checkout-button" type="button">إتمام الطلب</button>
+    </div>
+  </aside>
+  <div class="cart-backdrop"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
